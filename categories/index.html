@@ -1,0 +1,33 @@
+---
+layout: default
+title: "카테고리"
+description: "devTheKiwi.log의 주제별 글 모음입니다. 생존기·커리어, AI 워크플로우, 도구 비교, 자동화·에버그린."
+permalink: /categories/
+---
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">Categories</p>
+    <h1 class="page-title">카테고리</h1>
+    <p class="page-description">주제별로 글을 모아 봅니다.</p>
+  </header>
+
+  {% include category-chips.html %}
+
+  {% for cat in site.data.categories %}
+  {% assign cslug = cat.slug %}
+  {% assign cat_posts = site.categories[cslug] %}
+  <section class="cat-block" id="{{ cslug }}">
+    <div class="cat-block-head">
+      <h2><span class="cat-emoji" aria-hidden="true">{{ cat.emoji }}</span> {{ cat.name }} <span class="count">{{ cat_posts | size }}편</span></h2>
+      <p>{{ cat.description }}</p>
+    </div>
+    <ul class="post-list">
+      {% for post in cat_posts %}
+        {% include post-card.html post=post %}
+      {% else %}
+        <li class="empty">아직 이 카테고리에 글이 없어요. 곧 추가됩니다.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

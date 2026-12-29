@@ -1,0 +1,18 @@
+{% comment %}
+  광고 단위 자리 (기본 비활성).
+  _config.yml 의 adsense.enabled: true, adsense.client_id, 해당 slot 값을 채우면 표시됩니다.
+  사용법: {% include ad-slot.html slot=site.adsense.slot_article_top %}
+{% endcomment %}
+{% assign slot_id = include.slot %}
+{% if site.adsense.enabled and site.adsense.client_id and site.adsense.client_id != "" and slot_id and slot_id != "" %}
+<div class="ad-slot" aria-label="광고">
+  <span class="ad-label">광고</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="{{ site.adsense.client_id }}"
+       data-ad-slot="{{ slot_id }}"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+{% endif %}

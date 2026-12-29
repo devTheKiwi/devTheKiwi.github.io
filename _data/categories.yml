@@ -1,0 +1,16 @@
+- slug: survival
+  name: "생존기·커리어"
+  emoji: "🌱"
+  description: "AI 시대에 개발자로 버티고 성장하는 태도, 일하는 방식, 커리어 고민"
+- slug: ai-workflow
+  name: "AI 워크플로우"
+  emoji: "🧠"
+  description: "AI 코딩·문서 도구를 실제 작업 흐름에 붙이는 방법과 검증 루틴"
+- slug: tool-compare
+  name: "도구 비교"
+  emoji: "⚖️"
+  description: "AI·개발 도구의 요금·한도·기능을 같은 기준으로 직접 비교"
+- slug: automation
+  name: "자동화·에버그린"
+  emoji: "⚙️"
+  description: "오래 가는 자동화·배포·블로그 운영 노하우"

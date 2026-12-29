@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign cat = site.data.categories | where: "slug", page.category_slug | first %}
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">카테고리</p>
+    <h1 class="page-title">{{ cat.emoji }} {{ cat.name }}</h1>
+    <p class="page-description">{{ cat.description }}</p>
+  </header>
+
+  {% include category-chips.html active=page.category_slug %}
+
+  {% assign cslug = page.category_slug %}
+  {% assign cat_posts = site.categories[cslug] %}
+  <ul class="post-list">
+    {% for post in cat_posts %}
+      {% include post-card.html post=post %}
+    {% else %}
+      <li class="empty">아직 이 카테고리에 글이 없어요. 곧 추가됩니다.</li>
+    {% endfor %}
+  </ul>
+</div>

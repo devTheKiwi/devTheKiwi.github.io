@@ -1,0 +1,7 @@
+<nav class="cat-chips" aria-label="카테고리 바로가기">
+  {% for cat in site.data.categories %}
+  {% assign cslug = cat.slug %}
+  {% assign cposts = site.categories[cslug] %}
+  <a class="chip{% if include.active == cslug %} is-active{% endif %}" href="{{ '/categories/' | append: cslug | append: '/' | relative_url }}">{{ cat.emoji }} {{ cat.name }} <span class="chip-count">{{ cposts | size }}</span></a>
+  {% endfor %}
+</nav>

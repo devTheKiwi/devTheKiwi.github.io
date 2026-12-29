@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for post in site.posts %}
+{% assign post_mod = post.updated | default: post.date %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post_mod | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+{% endfor %}
+{% for pg in site.pages %}
+{% if pg.url != "/404.html" and pg.url != "/feed.xml" and pg.url != "/sitemap.xml" and pg.url != "/robots.txt" and pg.sitemap != false %}
+  <url>
+    <loc>{{ pg.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+{% endif %}
+{% endfor %}
+</urlset>

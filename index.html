@@ -1,0 +1,62 @@
+---
+layout: default
+title: ""
+permalink: /
+---
+{% assign featured = site.posts.first %}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.title }} · {{ site.tagline }}</p>
+    <h1 class="hero-title">AI가 코드를 짜는 시대,<br>개발자가 바꿔야 할 것들</h1>
+    <p class="hero-desc">SI 현장에서 10년 넘게 코드를 다뤄 온 개발자의 시선으로, 문제 정의부터 설계·리뷰·검증·자동화까지 — 신입과 경력 모두에게 실제로 통하는 일하는 방식을 정리합니다.</p>
+    <div class="hero-actions">
+      {% if featured %}
+      <a class="btn btn-primary" href="{{ featured.url | relative_url }}">첫 글 읽기</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">블로그 소개</a>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  {% include category-chips.html %}
+  {% include ad-slot.html slot=site.adsense.slot_list_top %}
+  <div class="section-head">
+    <h2 class="section-title">최신 글</h2>
+    <a class="section-more" href="{{ '/categories/' | relative_url }}">전체 글 보기 →</a>
+  </div>
+  <ul class="post-list">
+    {% for post in site.posts limit: 6 %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <h2 class="section-title">이 블로그가 다루는 것</h2>
+  </div>
+  <div class="cat-grid">
+    {% for cat in site.data.categories %}
+    {% assign cslug = cat.slug %}
+    {% assign cposts = site.categories[cslug] %}
+    <a class="cat-card" href="{{ '/categories/' | append: cslug | append: '/' | relative_url }}">
+      <span class="cat-card-emoji" aria-hidden="true">{{ cat.emoji }}</span>
+      <h3>{{ cat.name }} <span class="count">{{ cposts | size }}편</span></h3>
+      <p>{{ cat.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container">
+  <div class="principle">
+    <h2 class="section-title">운영 원칙</h2>
+    <ul>
+      <li><strong>직접 써 보고</strong> 확인한 것만 씁니다.</li>
+      <li>수치에는 <strong>1차 자료</strong>(공식 문서·릴리스 노트)를 함께 남깁니다.</li>
+      <li>공포 마케팅 대신 <strong>판단 기준</strong>을 적습니다.</li>
+      <li><strong>에버그린 70 : 최신 도구 비교 30</strong> 비율로 쓰고, 바뀐 내용은 날짜를 갱신해 업데이트합니다.</li>
+    </ul>
+  </div>
+</section>

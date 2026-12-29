@@ -1,0 +1,17 @@
+{% assign card_post = include.post %}
+<li class="post-card">
+  <div class="post-card-meta">
+    {% for c in card_post.categories limit:1 %}
+      {% assign card_cat = site.data.categories | where: "slug", c | first %}
+      {% if card_cat %}<span class="badge badge-cat">{{ card_cat.emoji }} {{ card_cat.name }}</span>{% endif %}
+    {% endfor %}
+    <time datetime="{{ card_post.date | date_to_xmlschema }}">{{ card_post.date | date: "%Y.%m.%d" }}</time>
+  </div>
+  <h3 class="post-card-title"><a href="{{ card_post.url | relative_url }}">{{ card_post.title }}</a></h3>
+  <p class="post-card-desc">{{ card_post.description | default: card_post.excerpt | strip_html | strip_newlines | truncate: 130 }}</p>
+  {% if card_post.tags.size > 0 %}
+  <div class="post-card-tags">
+    {% for tag in card_post.tags limit:4 %}<span class="tag">#{{ tag }}</span>{% endfor %}
+  </div>
+  {% endif %}
+</li>
