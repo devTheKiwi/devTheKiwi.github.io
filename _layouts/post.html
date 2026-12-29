@@ -17,7 +17,7 @@ layout: default
       {% if page.updated %}<span class="post-meta-item">수정 {{ page.updated | date: "%Y.%m.%d" }}</span>{% endif %}
       {% assign plain_text = content | strip_html %}
       {% assign char_count = plain_text | size %}
-      <span class="post-meta-item">읽는 데 약 {{ char_count | divided_by: 450 | at_least: 1 }}분</span>
+      <span class="post-meta-item">읽는 데 약 {{ char_count | divided_by: 600 | at_least: 1 }}분</span>
     </div>
   </header>
 
